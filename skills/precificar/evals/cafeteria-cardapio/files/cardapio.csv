@@ -1,0 +1,7 @@
+item,custo_reposicao,custo_ultimo_lote,obs_lote,preco_atual,preco_concorrente
+Espresso,1.90,1.90,,7.00,7.00
+Cappuccino,3.60,3.60,,12.00,12.50
+Pão de queijo,3.20,3.20,,6.00,7.50
+Croissant,4.10,2.10,lote bonificado do fornecedor (não se repete),9.50,
+Bolo do dia (fatia),3.80,3.80,,11.00,
+Suco natural,4.90,4.90,,13.00,14.00

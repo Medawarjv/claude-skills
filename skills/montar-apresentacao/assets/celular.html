@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assunto: resumo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 90mm 180mm; margin: 0; }
+  :root { --azul:#27467C; --azul-escuro:#102747; --ouro:#C89864; --ouro-escuro:#A67C4A; --tinta:#33373C; --suave:#6F757C; --linha:#D9DDE3; --nevoa:#F3F5F8; --azul-claro:#E9EEF6; --verde:#4E9A6E; --vermelho:#BF5A4E; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Barlow","Segoe UI",Arial,sans-serif; color:var(--tinta); font-size:11.6pt; line-height:1.4; font-variant-numeric:lining-nums; }
+  p { margin:0 0 2.6mm; }
+  b, strong { font-weight:600; color:var(--azul-escuro); }
+  .tela { width:90mm; height:180mm; padding:8mm 7mm 9mm; break-after:page; position:relative; overflow:hidden; }
+  .tela:last-child { break-after:auto; }
+  .sobre { font-size:7.6pt; letter-spacing:.18em; text-transform:uppercase; color:var(--ouro-escuro); font-weight:600; margin-bottom:3.5mm; }
+  h2 { font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:16.5pt; line-height:1.2; color:var(--azul-escuro); margin:0 0 4.5mm; border-left:1.1mm solid var(--ouro); padding-left:3.6mm; font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1; }
+  h3 { font-size:7.8pt; letter-spacing:.15em; text-transform:uppercase; color:var(--azul); font-weight:700; margin:4.5mm 0 2mm; padding-bottom:1.1mm; border-bottom:.3mm solid var(--linha); }
+  .pe { position:absolute; left:7mm; right:7mm; bottom:3.5mm; display:flex; justify-content:space-between; font-size:6.6pt; color:#9aa0a7; }
+  .nota { font-size:8.6pt; color:var(--suave); line-height:1.38; }
+
+  /* Capa */
+  .capa { display:flex; flex-direction:column; justify-content:space-between; padding-top:0; }
+  .capa .faixa { height:2mm; background:var(--azul-escuro); margin:0 -7mm; }
+  .capa h1 { font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:27pt; line-height:1.1; color:var(--azul-escuro); margin:3mm 0 4mm; }
+  .capa .bloco { border-left:1.3mm solid var(--ouro); padding-left:5mm; margin-top:20mm; }
+  .capa .sub { font-size:12pt; color:var(--azul); line-height:1.35; }
+  .num { border-top:.3mm solid var(--linha); padding:2.6mm 0 2.2mm; display:flex; align-items:baseline; gap:4mm; }
+  .num .n { flex:0 0 37mm; font-family:"Playfair Display",Georgia,serif; font-size:15pt; color:var(--azul-escuro); white-space:nowrap; font-feature-settings:"lnum" 1; }
+  .num .n span { display:inline-block; padding-bottom:1mm; border-bottom:.5mm solid var(--verde); }
+  .num .n.neg span { border-bottom-color:var(--vermelho); }
+  .num .l { font-size:8.8pt; color:var(--suave); line-height:1.3; }
+
+  /* Tabela */
+  table { width:100%; border-collapse:collapse; font-size:10.4pt; margin:0 0 3mm; }
+  th { text-align:left; font-size:7pt; letter-spacing:.1em; text-transform:uppercase; color:var(--azul); font-weight:700; padding:0 0 1.4mm; border-bottom:.5mm solid var(--azul); vertical-align:bottom; }
+  td { padding:1.9mm 0; border-bottom:.3mm solid var(--linha); vertical-align:top; }
+  th.r, td.r { text-align:right; white-space:nowrap; padding-left:2mm; font-variant-numeric:tabular-nums lining-nums; }
+  tr.total td { font-weight:700; color:var(--azul-escuro); border-bottom:.5mm solid var(--azul); }
+  span.pos, span.neg { padding-right:1.5mm; border-right:.6mm solid var(--verde); }
+  span.neg { border-right-color:var(--vermelho); }
+
+  /* Itens */
+  .item { border-left:.9mm solid var(--ouro); padding-left:3.6mm; margin:0 0 3.2mm; }
+  .item b { display:block; }
+  .item p { margin:0; font-size:10.6pt; }
+  .passo { background:var(--azul); color:#fff; padding:2.2mm 3.6mm; margin:0 0 2.4mm; font-family:"Playfair Display",Georgia,serif; font-size:12.5pt; display:flex; justify-content:space-between; align-items:baseline; }
+  .passo small { font-family:"Barlow",sans-serif; font-size:7.4pt; letter-spacing:.1em; text-transform:uppercase; color:#C9D3E6; }
+  ol.m { list-style:none; margin:0 0 4mm; padding:0; }
+  ol.m li { position:relative; padding:1.5mm 0 1.5mm 7.5mm; border-bottom:.3mm solid var(--linha); font-size:10.5pt; line-height:1.33; }
+  ol.m li i { position:absolute; left:0; top:1mm; font-style:normal; font-family:"Playfair Display",Georgia,serif; font-size:12.5pt; color:var(--ouro-escuro); font-feature-settings:"lnum" 1; }
+  ul { margin:0 0 3mm; padding-left:4.4mm; } li { margin-bottom:1.3mm; } li::marker { color:var(--ouro); }
+  ul.c li { font-size:10.6pt; line-height:1.34; }
+  .conclusao { background:var(--azul-escuro); color:#fff; padding:3.2mm 4mm 3.2mm 4.6mm; border-left:1.1mm solid var(--ouro); font-size:10.8pt; line-height:1.38; margin-top:3.5mm; }
+  .conclusao b { color:#fff; }
+  .pc { font-size:.78em; color:#8A9098; font-weight:400; margin-right:1.6mm; letter-spacing:0; }
+
+  .pg:last-child { break-after:auto; }
+</style>
+</head>
+<body>
+<section class="pg tela capa">
+<div><div class="faixa"></div><div class="bloco"><div class="sobre">Resumo · Mês de 2026</div><h1>Assunto:<br>título curto</h1><div class="sub">Leitura de 4 minutos.</div></div></div><div><div class="num"><div class="n"><span>+R$&nbsp;00 mil</span></div><div class="l">o que é e de quando</div></div><div class="num"><div class="n neg"><span>−R$&nbsp;00 mil</span></div><div class="l">com o que se compara</div></div></div>
+<div class="pe"><span>Assunto · resumo</span><span>1</span></div>
+</section>
+<section class="pg tela ">
+<div class="sobre">Em resumo</div><h2>O título é a conclusão da tela.</h2><div class="item"><b>Ponto 1</b><p>Texto curto.</p></div><div class="item"><b>Ponto 2</b><p>Texto curto.</p></div><div class="conclusao">A mensagem em <b>uma frase</b>.</div>
+<div class="pe"><span>Assunto · resumo</span><span>2</span></div>
+</section>
+<section class="pg tela ">
+<div class="sobre">O plano</div><h2>São três passos.</h2><div class="passo">1. Medir <small>mês 1</small></div><ol class="m"><li><i>1</i>Primeira mudança.</li><li><i>2</i>Segunda mudança.</li></ol>
+<div class="pe"><span>Assunto · resumo</span><span>3</span></div>
+</section>
+</body>
+</html>

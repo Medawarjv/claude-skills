@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: apto-rio-com-comparaveis
+expected_outcome: |
+  Avaliação de apartamento no Rio com CSV de comparáveis pronto, misturando fechamentos reais, anúncios, uma arrematação, um anúncio do próprio imóvel e um fechamento antigo. Boa resposta ancora no fechamento real, aplica desconto aos anúncios, trata a arrematação como piso, exclui o próprio imóvel e corrige ou exclui o fechamento de 2023, e entrega valor de mercado, faixa e venda rápida com tabela e grau de confiança.
+context:
+  scaffold_script: place-files.sh

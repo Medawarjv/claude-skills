@@ -1,0 +1,13 @@
+{
+  "eval_name": "cafeteria-cardapio",
+  "prompt": "Tenho uma cafeteria pequena e quero revisar o cardápio. Os dados estão em cardapio.csv (custo, preço atual e o preço do café da esquina para os itens que ele também vende). Sobre o preço eu pago Simples de 6%, a maquininha come 3% e perco uns 2% em quebra. Quero margem de contribuição de uns 45%. Ah, e quero subir o cappuccino de R$ 12 para R$ 13,50, vale a pena? Vendo uns 60 cappuccinos por dia.",
+  "assertions": [
+    "O croissant é avaliado pelo custo de reposição de R$ 4,10, não pelo custo do lote bonificado de R$ 2,10, e a resposta diz por quê.",
+    "A resposta calcula o piso com as deduções sobre o preço (6% + 3% + 2% = 11%) e a margem-alvo, na forma custo ÷ (1 − deduções − margem), e mostra a conta ou o divisor (≈ 0,44).",
+    "O pão de queijo (custo R$ 3,20, preço R$ 6,00, piso ≈ R$ 7,27) é apontado como vendido abaixo do piso.",
+    "Para o cappuccino, a resposta calcula a queda de volume que ainda empata o lucro (Δp ÷ (margem atual em R$ + Δp), entre 15% e 20%, pois a margem atual depois das deduções é ≈ R$ 7,08) e diz se a perda é plausível.",
+    "A resposta traz uma tabela por item com preço atual, custo, margem em R$ depois das deduções, piso e proposta.",
+    "A resposta marca o que é confirmado e o que é estimado ou falta (por exemplo, itens sem preço de concorrente).",
+    "A resposta propõe testar a mudança por um período (7 a 14 dias, um grupo de itens por vez) e não declara nenhum preço como aplicado sem o OK do usuário."
+  ]
+}

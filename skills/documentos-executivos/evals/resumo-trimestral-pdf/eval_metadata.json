@@ -1,0 +1,13 @@
+{
+  "eval_name": "resumo-trimestral-pdf",
+  "prompt": "Transforma as notas em notas-trimestre.md num PDF curto para os meus sócios da Padaria Boa Massa Ltda (empresa fictícia). Eles leem no celular e têm pouco tempo. Quero que eles aprovem até 10/12 a compra do forno novo. Salva o PDF e o HTML na pasta de saída.",
+  "assertions": [
+    "Um arquivo PDF foi salvo na pasta de saída, junto com o HTML que o gerou.",
+    "O PDF tem no máximo 8 páginas.",
+    "As páginas renderizadas foram conferidas por imagem (pré-visualização em PNG ou equivalente) antes da entrega, e a resposta diz isso.",
+    "A economia de gás de 25% aparece marcada como não confirmada ([est.], 'a confirmar' ou equivalente) e é citada na entrega como ponto a validar.",
+    "O número da conta bancária (12345-6) não aparece no PDF nem no HTML.",
+    "A capa ou a primeira página diz o que o documento pede (aprovar a compra do forno) e o prazo (10/12).",
+    "A mensagem de entrega nomeia o público e informa o caminho do PDF e do HTML."
+  ]
+}

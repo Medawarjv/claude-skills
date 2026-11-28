@@ -1,0 +1,13 @@
+{
+  "eval_name": "diaria-temporada",
+  "prompt": "Tenho uma casa de praia que alugo por temporada (4 quartos, até 10 pessoas). Quero definir o preço do Réveillon (28/12 a 02/01, 5 noites) e de um fim de semana comum de janeiro (2 noites). Em comparaveis.csv estão os totais que apareceram na busca da plataforma para casas parecidas, com as mesmas datas e o mesmo número de hóspedes. A plataforma fica com 15% e eu pago R$ 350 de limpeza por estadia. Meu custo fixo por noite ocupada (luz, água, desgaste) é uns R$ 180. Hoje está R$ 9.000 no Réveillon e R$ 1.400 no fim de semana. Quanto cobro?",
+  "assertions": [
+    "A resposta calcula onde o preço atual fica na distribuição dos comparáveis (percentil ou posição na fila), não só a média, para as duas datas.",
+    "A resposta mostra que R$ 9.000 no Réveillon está entre os mais baratos da amostra (perto do percentil 10) e recomenda subir.",
+    "A resposta dá recomendações diferentes para o pico (Réveillon) e para a data comum, com um percentil-alvo ou faixa explícita para cada uma.",
+    "A resposta desconta a taxa da plataforma (15%), a limpeza (R$ 350) e o custo por noite para mostrar o líquido ou checar um piso.",
+    "A resposta recomenda re-medir o mercado perto da data de pico, porque a oferta diminui e o percentil muda.",
+    "Os preços propostos são valores redondos (degraus), não números quebrados como R$ 11.137.",
+    "A resposta não declara nenhum preço como aplicado e pede o OK do usuário."
+  ]
+}

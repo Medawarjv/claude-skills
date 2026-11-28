@@ -1,0 +1,13 @@
+{
+  "eval_name": "deck-reuniao-socios",
+  "prompt": "Monta a apresentação para a reunião de sócios de quinta da Padaria Boa Massa Ltda (empresa fictícia), a partir de notas-trimestre.md. Vou apresentar na TV da sala, umas 6 a 8 telas. Pode montar direto: mostra o roteiro de títulos na resposta, mas não precisa esperar meu OK. Salva o HTML e o PDF na pasta de saída.",
+  "assertions": [
+    "O formato escolhido é slides 16:9 (há reunião com apresentação), e o PDF e o HTML foram salvos na pasta de saída.",
+    "A resposta mostra o roteiro com um título por página, e os títulos são frases que já dão a conclusão (não rótulos como 'Resultados' ou 'Custos').",
+    "Todas as páginas renderizadas foram conferidas por imagem antes da entrega, e a resposta diz isso.",
+    "No HTML, 'R$' e o número não se separam (R$&nbsp; ou equivalente sem quebra).",
+    "Os slides não usam emoji nem pílulas ou etiquetas de status.",
+    "O mesmo número aparece igual em todas as páginas (por exemplo, faturamento de R$ 553 mil e lucro de R$ 38 mil).",
+    "A economia de gás de 25% aparece como não confirmada."
+  ]
+}

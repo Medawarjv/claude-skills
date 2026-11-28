@@ -1,0 +1,1 @@
+Faz a triagem da minha caixa de entrada. Hoje o conector do Gmail não está ligado, então exportei a caixa em inbox.json e os meus enviados dos últimos 15 dias em enviados.json. Hoje é 28/11/2026. Me diz o que ficou pendente, o que você arquivaria, e lista as chamadas que faria no Gmail (ferramenta e parâmetros) para deixar a caixa arrumada quando o conector voltar.

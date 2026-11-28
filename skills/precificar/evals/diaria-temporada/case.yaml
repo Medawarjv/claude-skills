@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diaria-temporada
+expected_outcome: |
+  Preço de diária de uma casa de temporada para o Réveillon e para um fim de semana comum, com 25 comparáveis da busca real. Boa resposta posiciona por percentil, separa pico de data comum, desconta taxa da plataforma e limpeza para checar o piso, recomenda re-medir perto da data e não aplica nada sem OK.

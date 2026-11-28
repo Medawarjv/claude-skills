@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cafeteria-cardapio
+expected_outcome: |
+  Revisão de preços de uma cafeteria com custos, deduções e preços de um concorrente. Boa resposta usa o custo de reposição (não o lote bonificado), calcula o piso com as deduções, acusa o item vendido abaixo do piso, faz a conta de empate de volume para o aumento pedido, propõe teste e não aplica nada sem OK.

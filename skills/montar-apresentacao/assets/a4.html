@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assunto: título curto</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 16mm 18mm 16mm; }
+  :root {
+    --azul:#27467C; --azul-escuro:#102747; --ouro:#C89864; --ouro-escuro:#A67C4A;
+    --tinta:#33373C; --suave:#6F757C; --linha:#D9DDE3; --nevoa:#F3F5F8; --azul-claro:#E9EEF6; --baixo:#A4453C; --verde:#4E9A6E; --vermelho:#BF5A4E;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Barlow","Segoe UI",Arial,sans-serif; color:var(--tinta); font-size:10.6pt; line-height:1.42; }
+  p { margin:0 0 2.2mm; }
+  strong, b { font-weight:600; color:var(--azul-escuro); }
+  h1, h2, .fato .n, .setas div, .num { font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1; }
+  .pagina { break-before:page; }
+  table, .linha-regra, .fatos, .pede, .setas, .conclusao, .cockpit, .grafico, .tres, .passo-lista, tr { break-inside:avoid; }
+  ul { margin:0 0 2.4mm; padding-left:4.6mm; } li { margin-bottom:1.2mm; }
+  li::marker { color:var(--ouro); }
+
+  /* Sobretítulo e trilha de etapas */
+  .topo { display:flex; justify-content:space-between; align-items:center; margin-bottom:5mm; min-height:5mm; }
+  .sobre { font-size:7.8pt; letter-spacing:.2em; text-transform:uppercase; color:var(--ouro-escuro); font-weight:600; }
+  .trilha { display:flex; gap:.6mm; }
+  .trilha span { font-size:6.8pt; font-weight:600; letter-spacing:.04em; padding:1.1mm 4.2mm 1.1mm 5mm; background:#E4E7EC; color:#8A9098;
+    clip-path:polygon(0 0, calc(100% - 2.2mm) 0, 100% 50%, calc(100% - 2.2mm) 100%, 0 100%, 2.2mm 50%); }
+  .trilha span:first-child { clip-path:polygon(0 0, calc(100% - 2.2mm) 0, 100% 50%, calc(100% - 2.2mm) 100%, 0 100%); padding-left:3.2mm; }
+  .trilha span.aqui { background:var(--azul); color:#fff; }
+
+  /* Título que é a conclusão */
+  .titulo { border-left:1.3mm solid var(--ouro); padding:0 0 0 5mm; margin:0 0 5.5mm; }
+  .titulo h2 { font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:18.5pt; line-height:1.2; color:var(--azul-escuro); margin:0; }
+  .titulo p { margin:2mm 0 0; color:var(--suave); font-size:10.6pt; }
+  h3 { font-size:8.2pt; letter-spacing:.16em; text-transform:uppercase; color:var(--azul); font-weight:700; margin:6mm 0 2.4mm; padding-bottom:1.3mm; border-bottom:.3mm solid var(--linha); }
+  h3:first-child { margin-top:0; }
+
+  /* Capa */
+  .capa { height:262mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .capa .faixa { height:2.2mm; background:var(--azul-escuro); }
+  .capa .bloco { border-left:1.6mm solid var(--ouro); padding-left:8mm; margin-top:44mm; }
+  .capa h1 { font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:40pt; line-height:1.08; color:var(--azul-escuro); margin:5mm 0 5mm; }
+  .capa .sub { font-size:14pt; color:var(--azul); max-width:140mm; line-height:1.35; }
+  .capa .pe { font-size:8.8pt; color:var(--suave); border-top:.3mm solid var(--linha); padding-top:4mm; line-height:1.5; }
+
+  /* Números entre filetes */
+  .fatos { display:flex; border-top:.3mm solid var(--azul-escuro); border-bottom:.3mm solid var(--linha); margin:0 0 5mm; }
+  .fato { flex:1; padding:3.4mm 4mm 3.2mm 0; }
+  .fato + .fato { border-left:.3mm solid var(--linha); padding-left:4.5mm; }
+  .fato .n { font-family:"Playfair Display",Georgia,serif; font-size:21pt; line-height:1.1; color:var(--azul-escuro); white-space:nowrap; }
+  .fato .n.menor { font-size:17pt; }
+  .fato.pos .n, .fato.neg .n { display:inline-block; }
+  .fato.pos .n::after, .fato.neg .n::after { content:""; display:block; width:100%; height:.5mm; margin-top:1.6mm; background:var(--verde); }
+  .fato.neg .n::after { background:var(--vermelho); }
+  span.pos, span.neg { padding-right:1.8mm; border-right:.6mm solid var(--verde); }
+  span.neg { border-right-color:var(--vermelho); }
+  .fato .l { font-size:8.5pt; color:var(--suave); margin-top:1.2mm; line-height:1.3; }
+
+  /* Faixa de fatos da página (quando, quem, peso) */
+  .cockpit { display:flex; background:var(--nevoa); margin:0 0 4mm; }
+  .cockpit div { flex:1; padding:2.2mm 4mm; font-size:9.4pt; color:var(--azul-escuro); font-weight:600; }
+  .cockpit div + div { border-left:.6mm solid #fff; }
+  .cockpit small { display:block; font-size:6.8pt; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro-escuro); font-weight:700; }
+
+  /* Tabela leve */
+  table { width:100%; border-collapse:collapse; font-size:9.8pt; margin:0 0 3mm; }
+  th { text-align:left; font-size:7.6pt; letter-spacing:.12em; text-transform:uppercase; color:var(--azul); font-weight:700; padding:0 2.5mm 1.6mm 0; border-bottom:.5mm solid var(--azul); vertical-align:bottom; }
+  td { padding:2mm 2.5mm 2mm 0; border-bottom:.3mm solid var(--linha); vertical-align:top; }
+  th.r, td.r { text-align:right; padding-right:0; padding-left:2.5mm; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.k { font-weight:600; color:var(--azul-escuro); }
+  tr.total td { font-weight:700; color:var(--azul-escuro); border-bottom:.5mm solid var(--azul); }
+  td.dest { background:var(--azul-claro); padding-left:2.5mm; color:var(--azul-escuro); font-weight:600; }
+  td.falta { color:var(--suave); font-weight:600; white-space:nowrap; }
+  .nota { font-size:8.5pt; color:var(--suave); line-height:1.42; }
+
+  /* Gráfico de barras: venda e resultado por mês */
+  .grafico { margin:1mm 0 3mm; }
+  .grafico .barras { position:relative; display:flex; align-items:flex-end; gap:2.2mm; height:40mm; border-bottom:.4mm solid var(--azul-escuro); }
+  .grafico .barras div { flex:1; background:var(--azul); position:relative; }
+  .grafico .barras div.depois { background:#9DB0D3; }
+  .grafico .barras div span { position:absolute; bottom:1.4mm; left:0; right:0; text-align:center; font-size:8.2pt; font-weight:700; color:#fff; }
+  .grafico .barras div.depois span { color:var(--azul-escuro); }
+  .grafico svg.eq { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+  .grafico svg.eq polyline { fill:none; stroke:var(--ouro-escuro); stroke-width:.9; stroke-dasharray:1 .8; stroke-linecap:butt; stroke-linejoin:round; }
+  .grafico .eixo { display:flex; gap:2.2mm; }
+  .grafico .eixo div { flex:1; text-align:center; font-size:7.8pt; color:var(--suave); padding-top:1.2mm; }
+  .grafico .eixo.res div { font-size:8.6pt; font-weight:600; color:var(--azul-escuro); padding-top:.6mm; }
+  .grafico .eixo.res div { position:relative; padding-top:1.6mm; }
+  .grafico .eixo.res div::before { content:""; position:absolute; top:0; left:38%; right:38%; height:.5mm; }
+  .grafico .eixo.res div.pos::before { background:var(--verde); }
+  .grafico .eixo.res div.neg::before { background:var(--vermelho); }
+  .grafico .leg { display:flex; justify-content:space-between; font-size:7.8pt; color:var(--suave); margin-top:2mm; }
+  .grafico .leg i { display:inline-block; width:3mm; height:3mm; vertical-align:-.4mm; margin-right:1.2mm; background:var(--azul); }
+  .grafico .leg i.depois { background:#9DB0D3; margin-left:4mm; }
+  .grafico .leg i.eq { width:7mm; height:0; background:none; border-top:.9mm dashed var(--ouro-escuro); margin-left:4mm; vertical-align:.6mm; }
+
+  /* Faixa de conclusão */
+  .conclusao { background:var(--azul-escuro); color:#fff; padding:3.6mm 5mm 3.6mm 6mm; border-left:1.3mm solid var(--ouro); margin:5mm 0 0; font-size:10.4pt; line-height:1.4; }
+  .conclusao small { display:block; font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:var(--ouro); font-weight:700; margin-bottom:.8mm; }
+  .conclusao b { color:#fff; }
+
+  /* Setas de processo */
+  .setas { display:flex; gap:.8mm; }
+  .setas div { flex:1; background:var(--azul); color:#fff; padding:2.6mm 5mm 2.8mm 6.5mm; font-family:"Playfair Display",Georgia,serif; font-size:11.5pt; line-height:1.2;
+    clip-path:polygon(0 0, calc(100% - 3.4mm) 0, 100% 50%, calc(100% - 3.4mm) 100%, 0 100%, 3.4mm 50%); }
+  .setas div:first-child { clip-path:polygon(0 0, calc(100% - 3.4mm) 0, 100% 50%, calc(100% - 3.4mm) 100%, 0 100%); padding-left:4mm; }
+  .setas div small { display:block; font-family:"Barlow",sans-serif; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:#C9D3E6; margin-bottom:.4mm; }
+  .passo-lista { margin-top:2mm; }
+  .passo-lista div { display:flex; gap:4mm; padding:1.8mm 0; border-bottom:.3mm solid var(--linha); font-size:9.8pt; }
+  .passo-lista b { flex:0 0 34mm; }
+  .passo-lista span { flex:1; }
+  .passo-lista i { flex:0 0 36mm; font-style:normal; text-align:right; color:var(--ouro-escuro); font-weight:600; font-size:8.8pt; }
+
+  /* Rótulo à esquerda, explicação à direita */
+  .linha-regra { display:flex; margin-bottom:1.6mm; }
+  .linha-regra .rot { flex:0 0 50mm; background:var(--azul); color:#fff; padding:3.2mm 7mm 3.2mm 4mm; font-weight:600; font-size:10.2pt; line-height:1.25;
+    clip-path:polygon(0 0, calc(100% - 3.6mm) 0, 100% 50%, calc(100% - 3.6mm) 100%, 0 100%); display:flex; flex-direction:column; justify-content:center; }
+  .linha-regra .rot small { font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:#C9D3E6; font-weight:600; margin-bottom:.8mm; }
+  .linha-regra .txt { flex:1; background:var(--nevoa); margin-left:-2.4mm; padding:3mm 4mm 2.8mm 7mm; font-size:9.7pt; line-height:1.38; }
+  .linha-regra .txt p { margin:0 0 1.4mm; }
+  .linha-regra .txt p:last-child { margin-bottom:0; }
+  .linha-regra .txt .ok { margin:1.8mm 0 0; padding-top:1.6mm; border-top:.3mm solid var(--linha); font-size:9pt; }
+  .linha-regra .txt .ok b, .rotulo { font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro-escuro); font-weight:700; margin-right:1.5mm; }
+  .linha-regra.clara .rot { background:#8FA3C8; }
+
+  /* Colunas separadas por barra dourada */
+  .tres { display:flex; gap:6mm; margin:1mm 0 3mm; }
+  .tres > div { flex:1; border-left:1mm solid var(--ouro); padding-left:4mm; font-size:9.7pt; }
+  .tres h4 { margin:0 0 1.2mm; font-size:10.4pt; color:var(--azul-escuro); font-weight:600; }
+  .tres p { margin:0 0 1.2mm; }
+  .pede { display:flex; gap:7mm; margin-top:3mm; }
+  .pede div { flex:1; border-left:1mm solid var(--ouro); padding-left:4mm; }
+  .pede h4 { margin:0 0 1.2mm; font-size:7.8pt; letter-spacing:.16em; text-transform:uppercase; color:var(--azul); font-weight:700; }
+  .pede p { margin:0; font-size:9.9pt; }
+
+  /* Calendário */
+  .cal td, .cal th { text-align:center; padding:1.8mm 1mm; }
+  .cal td:first-child, .cal th:first-child { text-align:left; width:44mm; }
+  .cal td.on { background:var(--azul); border-bottom-color:#fff; border-right:.6mm solid #fff; }
+  .cal td.on2 { background:#9DB0D3; border-bottom-color:#fff; border-right:.6mm solid #fff; }
+  .cal tr.obs td { font-size:8.2pt; color:var(--suave); border-bottom:none; }
+
+  /* Listas numeradas em serifa */
+  .num-lista { list-style:none; padding:0; margin:0 0 2mm; counter-reset:n; }
+  .num-lista li { counter-increment:n; position:relative; padding:1.6mm 0 1.6mm 9mm; border-bottom:.3mm solid var(--linha); margin:0; font-size:9.9pt; }
+  .num-lista li::before { content:counter(n); position:absolute; left:0; top:.6mm; font-family:"Playfair Display",Georgia,serif; font-size:14pt; color:var(--ouro-escuro); font-variant-numeric:lining-nums; }
+  .pc { font-size:.78em; color:#8A9098; font-weight:400; margin-right:1.6mm; letter-spacing:0; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div><div class="faixa"></div><div class="bloco"><div class="sobre">Público · Mês de 2026</div><h1>Assunto:<br>título curto</h1><div class="sub">O que o documento mostra e o que pede.</div></div></div>
+  <div><div class="fatos">
+  <div class="fato pos"><div class="n">+R$&nbsp;00 mil</div><div class="l">o que o número é e de que período</div></div>
+  <div class="fato neg"><div class="n">−R$&nbsp;00 mil</div><div class="l">com o que ele se compara</div></div>
+  <div class="fato"><div class="n">00%*</div><div class="l">onde se quer chegar</div></div>
+</div><div class="pe"><b>Preparado por Nome Completo.</b> Leitura de 00 minutos; quem tiver 2 minutos lê só "Em resumo".<br>O asterisco (*) marca estimativa ou informação não confirmada.</div></div>
+</div>
+<div class="pagina">
+  <div class="topo"><div class="sobre">Em resumo</div></div>
+  <div class="titulo"><h2>O título é a conclusão da página, em uma frase inteira.</h2></div>
+  <table>
+  <thead><tr><th>Média por mês</th><th class="r">Período 1</th><th class="r">Período 2</th><th class="r">Variação</th></tr></thead>
+  <tbody>
+    <tr><td>Venda</td><td class="r">R$&nbsp;000 mil</td><td class="r">R$&nbsp;000 mil</td><td class="r">−00%</td></tr>
+    <tr><td>Custo principal <span class="pc">e % da venda</span></td><td class="r"><span class="pc">00%</span>R$&nbsp;000 mil</td><td class="r"><span class="pc">00%</span>R$&nbsp;000 mil</td><td class="r">+0%</td></tr>
+    <tr class="total"><td>Resultado</td><td class="r"><span class="pos">+R$&nbsp;00 mil</span></td><td class="r"><span class="neg">−R$&nbsp;00 mil</span></td><td></td></tr>
+  </tbody>
+</table>
+  <h3>O plano</h3>
+  <div class="setas"><div><small>Passo 1</small>Medir</div><div><small>Passo 2</small>Proteger</div><div><small>Passo 3</small>Vender mais</div></div>
+<div class="passo-lista">
+  <div><b>1. Medir</b><span>O que se faz neste passo, em uma linha.</span><i>mês 1</i></div>
+  <div><b>2. Proteger</b><span>O que se faz neste passo, em uma linha.</span><i>mês 2</i></div>
+  <div><b>3. Vender mais</b><span>O que se faz neste passo, em uma linha.</span><i>mês 3</i></div>
+</div>
+  <h3>O que este documento pede</h3>
+  <div class="pede"><div><h4>A um grupo</h4><p>O pedido.</p></div><div><h4>A outro</h4><p>O pedido.</p></div></div>
+</div>
+<div class="pagina">
+  <div class="topo"><div class="sobre">O que aconteceu</div><div class="trilha"><span class="aqui">Medir</span><span>Proteger</span><span>Vender</span></div></div>
+  <div class="titulo"><h2>O custo subiu por três motivos, e cada um pede uma solução.</h2></div>
+  <div class="linha-regra"><div class="rot"><small>Causa 1</small>Nome curto da causa</div><div class="txt"><p>O fato que mostra a causa.</p><p class="ok"><b>Como se resolve</b>A ação.</p></div></div>
+<div class="linha-regra"><div class="rot"><small>Causa 2</small>Nome curto da causa</div><div class="txt"><p>O fato que mostra a causa.</p><p class="ok"><b>Como se resolve</b>A ação.</p></div></div>
+<div class="linha-regra"><div class="rot"><small>Causa 3</small>Nome curto da causa</div><div class="txt"><p>O fato que mostra a causa.</p><p class="ok"><b>Como se resolve</b>A ação.</p></div></div>
+
+  <h3>Os outros pontos</h3>
+  <div class="tres"><div><h4>Ponto A</h4><p>Texto curto.</p></div><div><h4>Ponto B</h4><p>Texto curto.</p></div><div><h4>Ponto C</h4><p>Texto curto.</p></div></div>
+  <div class="conclusao"><small>O que isso quer dizer</small>A mensagem da página em <b>uma frase</b>.</div>
+</div>
+</body>
+</html>

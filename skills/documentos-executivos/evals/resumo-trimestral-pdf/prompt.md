@@ -1,0 +1,1 @@
+Transforma as notas em notas-trimestre.md num PDF curto para os meus sócios da Padaria Boa Massa Ltda (empresa fictícia). Eles leem no celular e têm pouco tempo. Quero que eles aprovem até 10/12 a compra do forno novo. Salva o PDF e o HTML na pasta de saída.

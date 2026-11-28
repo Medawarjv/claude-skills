@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: leilao-caixa-copacabana
+expected_outcome: |
+  Lote da Caixa em Copacabana sem comparáveis prontos. Boa resposta não toma a avaliação do edital como mercado, busca evidência de fechamento (ou declara que no Rio não há ITBI aberto e indica matrículas vizinhas e corretores), traz anúncios com fator oferta, entrega valor de mercado, venda rápida e lance máximo com custos e compara com o lance mínimo.

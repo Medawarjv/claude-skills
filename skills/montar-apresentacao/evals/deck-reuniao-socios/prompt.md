@@ -1,0 +1,1 @@
+Monta a apresentação para a reunião de sócios de quinta da Padaria Boa Massa Ltda (empresa fictícia), a partir de notas-trimestre.md. Vou apresentar na TV da sala, umas 6 a 8 telas. Pode montar direto: mostra o roteiro de títulos na resposta, mas não precisa esperar meu OK. Salva o HTML e o PDF na pasta de saída.

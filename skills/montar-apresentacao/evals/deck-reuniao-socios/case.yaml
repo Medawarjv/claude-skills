@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deck-reuniao-socios
+expected_outcome: |
+  Montar slides 16:9 para uma reunião a partir de notas de uma empresa fictícia. Boa resposta escolhe slides porque haverá reunião, escreve títulos que já são a conclusão, mostra o roteiro, renderiza e confere todas as páginas por imagem, mantém R$ grudado no número, não usa emoji nem etiquetas de status e mantém os números consistentes.

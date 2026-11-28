@@ -1,0 +1,6 @@
+fonte,nivel,data,endereco,tipo,area,quartos,vagas,andar,estado,preco,oferta,fator_oferta,fator_extra,obs
+matricula 100201 1RI,A,2026-03-14,Rua das Palmeiras 100 ap 102 bl 2,apartamento,120,3,2,1,original,1480000,N,,,R-7 compra e venda
+corretor da região,A,2026-08-02,Rua das Palmeiras 100 ap 501 bl 1,apartamento,124,3,2,5,reformado,1590000,N,,,fechamento informado em 28/10
+portal anúncio 1001,B,2026-10-28,Rua das Palmeiras 100 ap 701 bl 3,apartamento,130,3,2,7,original,1790000,S,,,anunciado há 140 dias
+portal anúncio 1002,B,2026-10-28,Rua das Palmeiras 100 ap 204 bl 2,apartamento,120,3,1,2,reformado,1620000,S,,0.97,vista de fundos
+leiloeiro lote 12,A,2026-05-20,Rua das Palmeiras 120 ap 303,apartamento,122,3,2,3,ruim,1040000,N,,,arrematação: usar como piso

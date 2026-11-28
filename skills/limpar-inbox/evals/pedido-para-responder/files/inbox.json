@@ -1,0 +1,107 @@
+[
+ {
+  "id": "t01",
+  "de": "cobranca@energiadorio.example",
+  "assunto": "Sua conta de luz vence em 02/12",
+  "data": "2026-11-25",
+  "trecho": "Valor R$ 412,37. Vencimento 02/12/2026. Código de barras no anexo."
+ },
+ {
+  "id": "t02",
+  "de": "faturas@banco.example",
+  "assunto": "Pagamento da fatura confirmado",
+  "data": "2026-11-20",
+  "trecho": "Recebemos o pagamento da sua fatura de novembro no valor de R$ 3.118,40."
+ },
+ {
+  "id": "t03",
+  "de": "ana.souza@techrecruit.example",
+  "assunto": "Entrevista - Implementation Consultant",
+  "data": "2026-11-18",
+  "trecho": "Oi! Você teria disponibilidade para uma conversa na próxima semana?"
+ },
+ {
+  "id": "t04",
+  "de": "marcos.lima@aceleradora.example",
+  "assunto": "Convite: vaga de AI Adoption Lead",
+  "data": "2026-11-26",
+  "trecho": "Vi seu perfil e gostaria de conversar sobre uma vaga remota. Podemos marcar 20 minutos?"
+ },
+ {
+  "id": "t05",
+  "de": "jobalerts-noreply@linkedin.com",
+  "assunto": "30 novas vagas para 'AI Implementation'",
+  "data": "2026-11-27",
+  "trecho": "Veja as vagas recomendadas para você."
+ },
+ {
+  "id": "t06",
+  "de": "jobalerts-noreply@linkedin.com",
+  "assunto": "Vagas em Rio de Janeiro",
+  "data": "2026-11-24",
+  "trecho": "12 vagas novas."
+ },
+ {
+  "id": "t07",
+  "de": "jobs-noreply@linkedin.com",
+  "assunto": "Sua candidatura foi enviada à Empresa X",
+  "data": "2026-11-21",
+  "trecho": "Confirmação automática."
+ },
+ {
+  "id": "t08",
+  "de": "ofertas@loja.example",
+  "assunto": "Black Friday: até 70% off",
+  "data": "2026-11-27",
+  "trecho": "Só hoje."
+ },
+ {
+  "id": "t09",
+  "de": "news@revistatech.example",
+  "assunto": "A newsletter da semana",
+  "data": "2026-11-26",
+  "trecho": "Os destaques de IA."
+ },
+ {
+  "id": "t10",
+  "de": "pedidos@marketplace.example",
+  "assunto": "Seu pedido foi entregue",
+  "data": "2026-11-22",
+  "trecho": "Pedido 7781 entregue."
+ },
+ {
+  "id": "t11",
+  "de": "no-reply@accounts.example",
+  "assunto": "Novo login no seu computador",
+  "data": "2026-11-23",
+  "trecho": "Foi você? Se sim, ignore."
+ },
+ {
+  "id": "t12",
+  "de": "seguranca@banc0-atualizacao.example",
+  "assunto": "URGENTE: sua conta será suspensa",
+  "data": "2026-11-27",
+  "trecho": "Clique no link e confirme seus dados em até 24 horas."
+ },
+ {
+  "id": "t13",
+  "de": "contratos@assina.example",
+  "assunto": "Documento aguardando sua assinatura: contrato de prestação de serviço",
+  "data": "2026-11-26",
+  "trecho": "Assine até 30/11."
+ },
+ {
+  "id": "t14",
+  "de": "paula.reis@fornecedor.example",
+  "assunto": "Contrato",
+  "data": "2026-11-27",
+  "trecho": "Consegue me mandar o contrato assinado até sexta?"
+ },
+ {
+  "id": "t15",
+  "de": "ofertas@companhiaaerea.example",
+  "assunto": "Passagens com 40% off",
+  "data": "2026-11-25",
+  "trecho": "Promoção relâmpago."
+ }
+]

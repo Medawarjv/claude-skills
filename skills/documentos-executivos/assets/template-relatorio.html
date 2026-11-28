@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Título do documento</title>
+<style>
+  /* ===== Página. Em modo fluxo o rodapé com numeração vem do render_pdf.py; as margens são passadas pelo script. ===== */
+  @page { size: A4; margin: 15mm 15mm 18mm 15mm; }
+  :root {
+    --navy:#0B2A4A; --navy-2:#143D6B; --teal:#0E7C7B; --amber:#B7791F; --red:#B23A3A;
+    --ink:#1F2933; --muted:#5B6B7A; --line:#D6DEE6; --soft:#F3F6F9;
+    --bad-bg:#FBEDED; --good-bg:#E8F4F3; --warn-bg:#FBF3E4;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; color:var(--ink); font-size:9.8pt; line-height:1.4; }
+  h1,h2,h3,h4 { margin:0; color:var(--navy); font-weight:600; }
+  h2 { font-size:16pt; margin:0 0 2.5mm; padding-bottom:1.5mm; border-bottom:2px solid var(--navy); }
+  h3 { font-size:11.2pt; margin:3.5mm 0 1.6mm; }
+  p { margin:0 0 2.2mm; }
+  strong { color:var(--navy); }
+  .muted { color:var(--muted); } .small { font-size:8.4pt; }
+  .lead { font-size:10.4pt; color:var(--navy-2); margin-bottom:3mm; }
+
+  /* ===== Modo fluxo: cada .section começa em página nova ===== */
+  .section { break-before:page; }
+  .section:first-of-type { break-before:auto; }
+  table, .callout, .kpis, .flow, .timeline, .concl, tr { break-inside:avoid; }
+
+  /* ===== Modo página fixa (alternativa): .page com 266mm e rodapé próprio; usar --no-footer no script ===== */
+  .page { height:266mm; display:flex; flex-direction:column; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  .page .body { flex:1 1 auto; }
+  .foot { flex:0 0 auto; margin-top:2mm; padding-top:1.5mm; border-top:1px solid var(--line); font-size:7.6pt; color:var(--muted); display:flex; justify-content:space-between; }
+
+  /* ===== Capa ===== */
+  .cover { height:258mm; display:flex; flex-direction:column; justify-content:space-between; break-after:page; }
+  .cover .bar { height:6mm; background:linear-gradient(90deg,var(--navy) 0 60%,var(--teal) 60% 85%,#C9A227 85% 100%); }
+  .cover .brand { font-size:11pt; letter-spacing:.22em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-top:22mm; }
+  .cover h1 { font-size:30pt; line-height:1.15; margin:8mm 0 5mm; }
+  .cover .sub { font-size:14pt; color:var(--navy-2); max-width:150mm; }
+  .cover .box { background:var(--soft); border-left:4px solid var(--teal); padding:4mm 5mm; margin-top:10mm; max-width:165mm; }
+  .cover .meta { border-top:1px solid var(--line); padding-top:5mm; font-size:9.3pt; color:var(--muted); }
+  .cover .meta b { color:var(--ink); }
+
+  /* ===== Quadros ===== */
+  .callout { border-left:4px solid var(--teal); background:var(--good-bg); padding:2.6mm 3.6mm; margin:2.5mm 0; }
+  .callout.warn { border-color:var(--amber); background:var(--warn-bg); }
+  .callout.bad { border-color:var(--red); background:var(--bad-bg); }
+  .callout.navy { border-color:var(--navy); background:var(--soft); }
+  .callout h4 { font-size:10.2pt; margin-bottom:1mm; } .callout p:last-child { margin-bottom:0; }
+
+  /* ===== Indicadores ===== */
+  .kpis { display:flex; gap:3.5mm; margin:2.5mm 0 3.5mm; }
+  .kpi { flex:1; background:var(--soft); border-top:3px solid var(--navy); padding:2.5mm 3mm; }
+  .kpi .n { font-size:16pt; font-weight:700; color:var(--navy); line-height:1.1; }
+  .kpi .l { font-size:8.2pt; color:var(--muted); margin-top:1mm; }
+
+  /* ===== Tabelas ===== */
+  table { width:100%; border-collapse:collapse; font-size:8.1pt; line-height:1.3; margin:1.2mm 0 2.5mm; }
+  th, td { border:1px solid var(--line); padding:1.2mm 1.7mm; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; font-weight:600; font-size:8.2pt; }
+  tbody tr:nth-child(even) td { background:#FAFBFC; }
+  td.k { font-weight:600; color:var(--navy); }
+  td.k .ex { display:block; font-weight:400; color:var(--muted); font-size:7.8pt; margin-top:.6mm; }
+  td.bad { background:var(--bad-bg) !important; } td.good { background:var(--good-bg) !important; }
+  .tag { display:inline-block; font-size:7.4pt; font-weight:600; padding:.3mm 1.5mm; border-radius:2px; color:#fff; white-space:nowrap; }
+  .tag.crit { background:var(--red); } .tag.alta { background:var(--amber); } .tag.media { background:var(--teal); }
+
+  /* ===== Conclusões numeradas ===== */
+  .concl { display:flex; gap:3.5mm; margin:2mm 0; }
+  .concl .num { flex:0 0 8.5mm; height:8.5mm; border-radius:50%; background:var(--navy); color:#fff; font-weight:700; font-size:11.5pt; display:flex; align-items:center; justify-content:center; }
+  .concl .txt p { margin-bottom:.8mm; } .concl .txt b { color:var(--navy); }
+
+  /* ===== Diagrama de fluxo (caixas e setas) ===== */
+  .flow { display:flex; align-items:stretch; gap:2mm; margin:1.5mm 0 2mm; }
+  .flow .node { flex:1; border:1.5px solid var(--line); border-radius:3px; padding:1.6mm 2.4mm; font-size:8.4pt; line-height:1.3; background:#fff; }
+  .flow .node b { display:block; color:var(--navy); font-size:9.1pt; margin-bottom:.6mm; }
+  .flow .node.bad { border-color:var(--red); background:var(--bad-bg); }
+  .flow .node.good { border-color:var(--teal); background:var(--good-bg); }
+  .flow .node.agent { border-style:dashed; border-color:var(--navy); background:var(--soft); }
+  .flow .arrow { flex:0 0 5mm; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13pt; }
+
+  /* ===== Linha do tempo em colunas ===== */
+  .timeline { display:flex; gap:4mm; margin:2.5mm 0; }
+  .tl { flex:1; border-top:3px solid var(--navy); padding-top:2mm; }
+  .tl.t2 { border-color:var(--teal); } .tl.t3 { border-color:var(--amber); }
+  .tl h4 { font-size:10.2pt; margin-bottom:1.5mm; }
+  .tl ol { margin:0; padding-left:4.5mm; font-size:8.9pt; } .tl li { margin-bottom:1.1mm; }
+
+  ul.tight { margin:.8mm 0 2.5mm; padding-left:4.5mm; } ul.tight li { margin-bottom:1mm; }
+  .cols { display:flex; gap:5mm; } .cols > div { flex:1; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="cover">
+  <div>
+    <div class="bar"></div>
+    <div class="brand">Nome da empresa</div>
+    <h1>Título em duas<br>linhas no máximo</h1>
+    <div class="sub">Subtítulo de uma frase dizendo o que o documento cobre e para quem é.</div>
+    <div class="box"><p style="margin:0"><strong>Leitura de N minutos.</strong> Diga aqui se o documento pede ou não pede decisões e o que vem depois dele.</p></div>
+  </div>
+  <div class="meta">
+    <p><b>Documento executivo para …</b> · Mês de 2026 · versão 1</p>
+    <p><b>Base:</b> fontes usadas, em uma ou duas linhas.</p>
+    <p style="margin:0"><b>Nota:</b> o que precisa de validação (jurídica, técnica) e o que é estimativa [est.].</p>
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO EXEMPLO ===================== -->
+<div class="section">
+  <h2>1. Resumo executivo</h2>
+  <div class="callout navy"><h4>A resposta curta</h4><p>Duas ou três frases que respondem a pergunta principal do leitor.</p></div>
+
+  <h3>Três conclusões</h3>
+  <div class="concl"><div class="num">1</div><div class="txt"><p><b>Conclusão em negrito.</b></p><p>Explicação em três linhas.</p></div></div>
+  <div class="concl"><div class="num">2</div><div class="txt"><p><b>Conclusão em negrito.</b></p><p>Explicação em três linhas.</p></div></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">0,5–1%</div><div class="l">rótulo curto do indicador</div></div>
+    <div class="kpi"><div class="n">R$ 14 bi</div><div class="l">rótulo curto do indicador</div></div>
+    <div class="kpi"><div class="n">30 dias</div><div class="l">rótulo curto do indicador</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:30mm">Item</th><th>Descrição</th><th style="width:20mm">Urgência</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Linha crítica<span class="ex">exemplo, exemplo</span></td><td class="bad">Situação hoje</td><td><span class="tag crit">Crítica</span></td></tr>
+      <tr><td class="k">Linha boa</td><td class="good">Como tem que ser</td><td><span class="tag media">Média</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="node"><b>Origem</b>texto</div><div class="arrow">→</div>
+    <div class="node bad"><b>Problema</b>texto</div><div class="arrow">→</div>
+    <div class="node good"><b>Solução</b>texto</div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl"><h4>30 dias</h4><ol><li>ação</li><li>ação</li></ol></div>
+    <div class="tl t2"><h4>90 dias</h4><ol start="3"><li>ação</li></ol></div>
+    <div class="tl t3"><h4>12 meses</h4><ol start="4"><li>ação</li></ol></div>
+  </div>
+
+  <div class="callout warn"><h4>Atenção</h4><p>Quadro de alerta.</p></div>
+</div>
+
+</body>
+</html>

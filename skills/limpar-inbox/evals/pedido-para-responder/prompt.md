@@ -1,0 +1,1 @@
+Faz a triagem da minha caixa de entrada (inbox.json e enviados.json, o conector está desligado hoje; hoje é 28/11/2026) e já responde o Marcos da aceleradora dizendo que topo conversar na terça às 10h. Lista as chamadas que faria no Gmail.
